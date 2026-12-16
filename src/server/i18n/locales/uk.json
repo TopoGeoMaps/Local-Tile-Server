@@ -1,0 +1,57 @@
+{
+  "index": {
+    "title": "TileServer GL - сервер векторних та растрових карт зі стилями GL"
+  },
+  "header": {
+    "vector": "Векторні",
+    "andRaster": "та растрові",
+    "mapsWithGlStyles": "карти зі стилями GL"
+  },
+  "filter": {
+    "boxHeader": "Фільтр",
+    "heading": "Фільтрувати стилі та дані за назвою чи ідентифікатором",
+    "placeholder": "Почніть вводити назву чи ідентифікатор"
+  },
+  "section": {
+    "styles": "Стилі",
+    "data": "Дані"
+  },
+  "card": {
+    "identifier": "ідентифікатор",
+    "file": "файл",
+    "size": "розмір",
+    "type": "тип",
+    "ext": "розширення",
+    "vector": "векторні",
+    "raster": "растрові",
+    "dataSuffix": "дані",
+    "services": "сервіси"
+  },
+  "link": {
+    "glStyle": "GL стиль",
+    "tileJson": "TileJSON",
+    "wmts": "WMTS",
+    "xyz": "XYZ",
+    "elevation": "Висота"
+  },
+  "button": {
+    "viewer": "Переглядач",
+    "raster": "Растр",
+    "vector": "Вектор",
+    "inspect": "Інспектор",
+    "view": "Перегляд",
+    "previewTerrain": "Рельєф (прев'ю)"
+  },
+  "footer": {
+    "poweredBy": "На основі TileServer GL ({{version}})",
+    "openSource": "проєкт з відкритим кодом від MapTiler."
+  },
+  "lang": {
+    "uk": "Українська",
+    "en": "English"
+  },
+  "theme": {
+    "dark": "Темна",
+    "light": "Світла"
+  }
+}

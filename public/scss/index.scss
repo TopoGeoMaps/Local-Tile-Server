@@ -1,0 +1,338 @@
+$breakpoint-tablet: 950px;
+$breakpoint-mobile: 600px;
+$font-primary: 'OpenSans', sans-serif, Arial;
+$font-system: -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  Roboto,
+  Helvetica,
+  Arial,
+  sans-serif;
+
+@font-face {
+  font-family: 'OpenSans';
+  src: url('./fonts/OpenSans-Regular.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'OpenSans';
+  src: url('./fonts/OpenSans-Italic.ttf');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OpenSans';
+  src: url('./fonts/OpenSans-Bold.ttf');
+  font-weight: bold;
+  font-style: normal;
+}
+
+// Theme tokens - plain CSS custom properties (not SCSS variables): the
+// server picks dark/light at request time via the `data-theme` attribute,
+// so these must stay runtime-switchable, not compiled away.
+:root,
+html[data-theme='dark'] {
+  --bg: #121212;
+  --bg-image: none;
+  --text: #e8e8e8;
+  --muted: #9a9a9a;
+  --muted-strong: #bdbdbd;
+  --card-bg: #1e1e1e;
+  --card-bg-alt: #242424;
+  --border: #333333;
+  --accent: #499dce;
+  --accent-hover: #6fb8e0;
+  --accent-text: #fff;
+}
+
+html[data-theme='light'] {
+  --bg: #fff;
+  --bg-image: url(./images/header-map-1280px.png);
+  --text: #212121;
+  --muted: #d3d3d3;
+  --muted-strong: #787878;
+  --card-bg: #fff;
+  --card-bg-alt: #fbfbfb;
+  --border: #ededed;
+  --accent: #499dce;
+  --accent-hover: #395d73;
+  --accent-text: #fff;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: $font-primary;
+  font-size: 14px;
+  margin: 0;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  background-image: var(--bg-image);
+}
+
+a {
+  color: var(--accent);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+section {
+  margin: 30px;
+
+  @media (max-width: $breakpoint-tablet) {
+    margin: 0;
+    width: 96%;
+    padding: 2%;
+  }
+}
+
+.page-controls {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 13px;
+  text-align: right;
+  z-index: 1;
+}
+
+.lang-switcher,
+.theme-switcher {
+  display: block;
+  margin-top: 5px;
+
+  &-active {
+    font-weight: bold;
+    color: var(--text);
+  }
+}
+
+.title {
+  font-weight: bold;
+  font-size: 32px;
+  text-align: center;
+  margin: 0;
+  position: relative;
+
+  &.light:after {
+    content: 'light';
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    color: var(--accent);
+    font-size: 0.8em;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 0.6em;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    margin: 25px 0 0 0;
+  }
+}
+
+.tileserver-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-system;
+  font-weight: 700;
+  user-select: none;
+}
+
+.tileserver-text {
+  font-size: 48px;
+  color: var(--text);
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.tileserver-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 42px;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.subtitle {
+  font-size: 26px;
+  font-weight: normal;
+  text-align: center;
+  margin: 0;
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 20px;
+    margin: 0 0 35px 0;
+  }
+}
+
+.box-header {
+  text-align: left;
+  text-transform: uppercase;
+  padding: 12px;
+  font-size: 20px;
+  margin: 0;
+}
+
+.filter-details {
+  padding: 20px 30px;
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.box input {
+  /* Filter text input */
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  /* fill out to parent */
+  width: 100%;
+}
+
+.item {
+  border-top: none;
+  display: inline-flex;
+  margin: 5px;
+  padding: 10px;
+  border: 1px solid #333;
+  border-radius: 12px;
+
+  // &:nth-child(odd) {
+  //   background-color: var(--card-bg-alt);
+  // }
+
+  img {
+    display: block;
+    height: 110px;
+    border-radius: 12px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    height: 245px;
+  }
+}
+
+.filter-item {
+  background: var(--card-bg-alt);
+  height: 150px;
+  border: 1px solid var(--border);
+  border-top: none;
+}
+
+.details {
+  display: inline-block;
+  padding: 0 20px;
+
+  h3 {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+
+  p {
+    padding: 0;
+    margin: 18px 0;
+  }
+}
+
+.viewers {
+  display: inline-block;
+  text-align: center;
+  width: 120px;
+
+  @media (max-width: $breakpoint-mobile) {
+    display: inline-block;
+    text-align: left;
+    width: 100%;
+    margin-left: 30px;
+    margin-top: 15px;
+
+    a {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+}
+
+.btn {
+  display: block;
+  margin: 0;
+  line-height: 36px;
+
+  &:first-child {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--accent);
+    background: linear-gradient(90deg, #5aaad8, #4a9ecf);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: bold;
+
+    &:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+      padding: 0 20px;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    margin: 0 20px 0 0;
+  }
+}
+
+footer {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  padding-top: 10px;
+  font-size: 12px;
+
+  img {
+    width: 113px;
+    height: 31px;
+  }
+
+  .t {
+    display: none;
+  }
+
+  p {
+    margin-top: 0;
+  }
+
+  a {
+    color: var(--muted-strong);
+    text-decoration: none;
+  }
+}
+
+.details h3,
+.identifier {
+  margin-top: 0;
+  max-width: 550px;
+  word-break: break-all;
+}

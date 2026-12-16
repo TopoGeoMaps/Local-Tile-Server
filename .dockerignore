@@ -1,0 +1,9 @@
+*
+!src
+!tsconfig.json
+!public
+!test
+!package.json
+!package-lock.json
+!docker/docker-entrypoint.sh
+**.gitignore

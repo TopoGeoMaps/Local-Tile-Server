@@ -1,0 +1,57 @@
+{
+  "index": {
+    "title": "TileServer GL - Server for vector and raster maps with GL styles"
+  },
+  "header": {
+    "vector": "Vector",
+    "andRaster": "and raster",
+    "mapsWithGlStyles": "maps with GL styles"
+  },
+  "filter": {
+    "boxHeader": "Filter",
+    "heading": "Filter styles and data by name or identifier",
+    "placeholder": "Start typing name or identifier"
+  },
+  "section": {
+    "styles": "Styles",
+    "data": "Data"
+  },
+  "card": {
+    "identifier": "identifier",
+    "file": "file",
+    "size": "size",
+    "type": "type",
+    "ext": "ext",
+    "vector": "vector",
+    "raster": "raster",
+    "dataSuffix": "data",
+    "services": "services"
+  },
+  "link": {
+    "glStyle": "GL Style",
+    "tileJson": "TileJSON",
+    "wmts": "WMTS",
+    "xyz": "XYZ",
+    "elevation": "Elevation"
+  },
+  "button": {
+    "viewer": "Viewer",
+    "raster": "Raster",
+    "vector": "Vector",
+    "inspect": "Inspect",
+    "view": "View",
+    "previewTerrain": "Preview Terrain"
+  },
+  "footer": {
+    "poweredBy": "Powered by TileServer GL ({{version}})",
+    "openSource": "an open-source project from MapTiler."
+  },
+  "lang": {
+    "uk": "Українська",
+    "en": "English"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light"
+  }
+}
