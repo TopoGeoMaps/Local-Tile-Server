@@ -19,7 +19,6 @@ light
 plugins
 config.json
 *.mbtiles
-styles
 fonts
 .worktrees
 scripts/.cache/
