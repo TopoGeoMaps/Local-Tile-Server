@@ -33,3 +33,5 @@ docker run --rm -it -v $(pwd):/data -p 8080:8080 tileserver-gl-light
 
 ## Documentation
 You can read full documentation of this project at https://maptiler-tileserver.readthedocs.io/
+
+https://download.geofabrik.de/europe/

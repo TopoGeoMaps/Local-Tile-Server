@@ -18,9 +18,9 @@
     "LICENSE"
   ],
   "scripts": {
-    "start": "node dist/main.js",
-    "predev": "kill-port 8080 && npm run build:scss",
-    "dev": "cross-env NODE_ENV=development tsx watch src/main.ts",
+    "start": "node scripts/start.mjs",
+    "predev": "kill-port 6010 && npm run build:scss",
+    "dev": "node scripts/dev.mjs",
     "build": "tsc && npm run build:scss",
     "build:scss": "sass public/scss/index.scss public/resources/index.css --no-source-map",
     "watch:scss": "sass --watch public/scss/index.scss:public/resources/index.css --no-source-map",

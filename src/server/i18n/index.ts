@@ -1,8 +1,26 @@
 'use strict';
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import i18next from 'i18next';
-import uk from './locales/uk.json' with { type: 'json' };
-import en from './locales/en.json' with { type: 'json' };
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Reads and parses a bundled locale JSON file. Using a plain
+ * `readFileSync`/`JSON.parse` instead of an ESM JSON import avoids Node's
+ * "Importing JSON modules is an experimental feature" warning.
+ * @param {string} filename Locale file name under ./locales.
+ * @returns {Record<string, unknown>} Parsed translation resource.
+ */
+function loadLocale(filename: string): Record<string, unknown> {
+  const file = path.join(__dirname, 'locales', filename);
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+const uk = loadLocale('uk.json');
+const en = loadLocale('en.json');
 
 export const DEFAULT_LANGUAGE = 'uk';
 export const SUPPORTED_LANGUAGES = ['uk', 'en'] as const;

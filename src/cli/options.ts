@@ -23,13 +23,13 @@ program
   .option(
     '--file <file>',
     'MBTiles or PMTiles file (local path, http(s)://, or s3:// URL)\n' +
-      '\t                  ignored if the configuration file is also specified',
+    '\t                  ignored if the configuration file is also specified',
   )
   .option(
     '--mbtiles <file>',
     '(DEPRECIATED) MBTiles file\n' +
-      '\t                  ignored if file is also specified' +
-      '\t                  ignored if the configuration file is also specified',
+    '\t                  ignored if file is also specified' +
+    '\t                  ignored if the configuration file is also specified',
   )
   .option(
     '-c, --config <file>',
@@ -39,9 +39,9 @@ program
   .option('-b, --bind <address>', 'Bind address')
   .option(
     '-p, --port <port>',
-    'Port [8080]',
+    'Port [6010]',
     (value) => parseInt(value, 10),
-    8080,
+    6010,
   )
   .option('-C|--no-cors', 'Disable Cross-origin resource sharing headers')
   .option(
@@ -51,9 +51,9 @@ program
   .option(
     '-V, --verbose [level]',
     'More verbose output (level 1-3)\n' +
-      '\t-V, --verbose, -V 1, or --verbose 1: Important operations\n' +
-      '\t-V 2 or --verbose 2: Detailed operations\n' +
-      '\t-V 3 or --verbose 3: All requests and debug info',
+    '\t-V, --verbose, -V 1, or --verbose 1: Important operations\n' +
+    '\t-V 2 or --verbose 2: Detailed operations\n' +
+    '\t-V 3 or --verbose 3: All requests and debug info',
     (value: string | boolean) => {
       // If no value provided, return 1 (boolean true case)
       if (typeof value !== 'string') return 1;
