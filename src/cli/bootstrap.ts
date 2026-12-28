@@ -3,8 +3,6 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'path';
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
 import { opts, packageJson } from './options.js';
 import { startServer } from './start_server.js';
 import { startWithInputFile } from './auto_config.js';
@@ -60,30 +58,10 @@ fs.stat(path.resolve(opts.config), async (err, stats) => {
         console.log(`No input file specified, using ${inputFile}`);
         return startWithInputFile(inputFile);
       } else {
-        const url =
-          'https://github.com/maptiler/tileserver-gl/releases/download/v1.3.0/zurich_switzerland.mbtiles';
-        const filename = 'zurich_switzerland.mbtiles';
-
-        const writer = fs.createWriteStream(filename);
-        console.log(`No input file found`);
-        console.log(`[DEMO] Downloading sample data (${filename}) from ${url}`);
-
-        try {
-          const response = await fetch(url);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-          }
-
-          // Convert web ReadableStream to Node.js Readable stream and pipe to file
-          const nodeStream = Readable.fromWeb(response.body);
-          await pipeline(nodeStream, writer);
-
-          console.log('Download complete');
-          startWithInputFile(filename);
-        } catch (error) {
-          console.error(`Error downloading file: ${error.message || error}`);
-        }
+        console.error(
+          'ERROR: No .mbtiles or .pmtiles file found. Specify one with --file/--mbtiles or place it in the current working directory.',
+        );
+        process.exit(1);
       }
     }
   } else {
